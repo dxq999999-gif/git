@@ -1,0 +1,13 @@
+*.exe
+*.part
+*.part.gif
+*.gz
+*.whl
+*.user
+*.suo
+*.pdb
+.vs/
+.env
+*.log
+Thumbs.db
+desktop.ini

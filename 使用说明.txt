@@ -1,0 +1,42 @@
+﻿X 媒体下载器  |  Windows 64 位
+
+双击「X媒体下载器.exe」即可使用。复制到其他位置时，只需这一个文件。
+适用于带 .NET Framework 4.8 的 64 位 Windows 10 / 11，无需安装 Python 或 FFmpeg。
+仅在转换 GIF 时，程序会把内置的 FFmpeg 解压到系统临时目录，转换结束后自动清理。
+src 和 tools 是重新构建程序所用的文件夹，使用时无需携带。
+
+下载步骤
+
+1. 在 X 帖子的分享菜单中复制链接。粘贴到「帖子链接」，支持 x.com 和 twitter.com。
+   可一次粘贴多条，每行一条。同一帖的不同分享链接会合并。
+2. 点击「选择文件夹」，或输入完整的文件夹路径。首次下载时会创建尚不存在的文件夹。
+3. 点击「开始下载」，也可按 Ctrl + Enter。下载记录会显示每个附件的状态。
+4. 点击已保存记录右侧的结果可定位文件，也可以点击右上角的「打开保存目录」。
+
+保存规则
+
+• 文件名由作者账号、帖子编号和附件序号组成。即便链接以 /photo/1 或 /video/1 结尾，也会处理整条帖子的附件。
+• 图片优先保存原图，视频优先下载码率最高的 MP4。若首选文件不可用，会尝试其他可用版本。
+• 勾选「将动图保存为 GIF」时，工具会在本机把 X 提供的动图 MP4 转为循环 GIF，宽度最多 960 像素，15 帧/秒。
+  如需保留动图原始画质，请取消勾选。转换失败时保留 MP4。普通视频始终按 MP4 保存。
+• 已存在的同名文件会跳过。要重新下载，请另选目录或移走同名文件。
+• 取消时保留已完成的文件。若部分附件失败，可再次点击「开始下载」重试。
+
+适用范围与隐私
+
+仅处理可公开读取的帖子原生附件。私密、已删除、需登录或受限的帖子可能无法读取。
+引用帖请粘贴被引用的原帖链接。直播、仅有流媒体播放列表的视频和站外链接暂不支持。
+应用使用 Windows 系统网络设置，向第三方 api.fxtwitter.com 查询帖子编号，
+从 pbs.twimg.com 和 video.twimg.com 下载文件。无需输入账号、密码或 Cookie。
+如果服务不可用，请确认网络或系统代理能访问上述域名，稍后重试。
+保存路径和动图选项记录在 %LOCALAPPDATA%\XMediaSaver\options.txt，下载记录仅显示在当前窗口。
+请仅下载有权保存和使用的内容。
+
+组件
+
+内置的 ffmpeg.exe 来自 imageio-ffmpeg 0.6.0 的 Windows x64 发行包，使用 FFmpeg 7.1 essentials build。
+许可文件 COPYING.GPLv3.txt 与 imageio-ffmpeg-LICENSE.txt 已作为资源嵌入程序，副本在 tools 目录中。
+https://pypi.org/project/imageio-ffmpeg/0.6.0/
+https://www.gyan.dev/ffmpeg/builds/
+https://github.com/FFmpeg/FFmpeg/tree/n7.1
+https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API

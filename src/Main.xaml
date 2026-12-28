@@ -1,0 +1,169 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="X 媒体下载器" Width="742" Height="678" MinWidth="618" MinHeight="572" WindowStartupLocation="CenterScreen"
+ Background="#F4F7FB" Foreground="#192942" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True"
+ TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Blue" Color="#245FE9"/>
+  <SolidColorBrush x:Key="Gray" Color="#66768F"/>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="15,8"/>
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="#D7DFEC"/>
+   <Setter Property="Foreground" Value="#304462"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <Border CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+       </Border>
+       <Border Name="Hover" CornerRadius="8" IsHitTestVisible="False"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Background" Value="#122559CA"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Background" Value="#25003181"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="CornerRadius" Value="15"/><Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="#DFE6F1"/><Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style x:Key="Label" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="Bold"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Foreground" Value="#1A3150"/>
+   <Setter Property="CaretBrush" Value="{StaticResource Blue}"/>
+   <Setter Property="SelectionBrush" Value="{StaticResource Blue}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TextBox">
+      <Border x:Name="Box" Background="#F9FBFE" BorderBrush="#D6DFED" CornerRadius="8" BorderThickness="1" Padding="12,7">
+       <ScrollViewer x:Name="PART_ContentHost"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="Box" Property="BorderBrush" Value="#5285FF"/>
+        <Setter TargetName="Box" Property="Background" Value="White"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Glyph" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+   <Setter Property="Margin" Value="0,0,8,0"/><Setter Property="FontSize" Value="16"/><Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="26,19,26,13">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel Margin="1,0,1,18">
+   <Button DockPanel.Dock="Right" Name="Open" VerticalAlignment="Center" Padding="14,8">
+    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8B7;"/><TextBlock Text="打开保存目录"/></StackPanel>
+   </Button>
+   <Border Name="Logo" Width="44" Height="44" CornerRadius="12" Margin="0,0,13,0">
+    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#4594FF" Offset="0"/><GradientStop Color="#1C48DD" Offset="1"/></LinearGradientBrush></Border.Background>
+    <Canvas Width="32" Height="32">
+     <Path Data="M 5,22 L 5,24 Q 5,27 8,27 L 24,27 Q 27,27 27,24 L 27,22" Stroke="#BFEAFF" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     <Path Data="M 16,5 L 16,20 M 9,13 L 16,20 L 23,13" Stroke="White" StrokeThickness="3.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+    </Canvas>
+   </Border>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock Text="X 媒体下载器" FontWeight="Bold" FontSize="22"/>
+    <TextBlock Text="保存公开帖子中的图片、GIF 和视频" Foreground="{StaticResource Gray}" Margin="0,2,0,0" FontSize="13"/>
+   </StackPanel>
+  </DockPanel>
+  <Border Grid.Row="1" Style="{StaticResource Card}" Padding="22,18,22,20">
+   <StackPanel>
+    <DockPanel Margin="0,0,0,9">
+     <Button DockPanel.Dock="Right" Name="Paste" Foreground="{StaticResource Blue}" Background="#EEF4FF" BorderBrush="Transparent" Padding="10,4" FontSize="13">
+      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" FontSize="14" Text="&#xE77F;"/><TextBlock Text="粘贴"/></StackPanel>
+     </Button>
+     <Button DockPanel.Dock="Right" Name="Clear" Background="Transparent" BorderBrush="Transparent" Foreground="{StaticResource Gray}" Content="清空" Padding="10,4" Margin="0,0,4,0" FontSize="13"/>
+     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Label}" Text="帖子链接"/><TextBlock Text="每行一个，可批量下载" Foreground="{StaticResource Gray}" FontSize="12" VerticalAlignment="Center" Margin="12,1,0,0"/></StackPanel>
+    </DockPanel>
+    <Grid>
+     <TextBox Name="Links" Height="77" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="15"/>
+     <TextBlock Name="Hint" Text="https://x.com/用户名/status/帖子编号" FontSize="14" Foreground="#8594AC" Margin="14,10,0,0" IsHitTestVisible="False"/>
+    </Grid>
+    <TextBlock Margin="0,17,0,10" Style="{StaticResource Label}" Text="保存位置"/>
+    <DockPanel>
+     <Button DockPanel.Dock="Right" Name="Browse" Margin="10,0,0,0" Content="选择文件夹" Padding="17,7"/>
+     <TextBox Name="Folder" Height="40" VerticalContentAlignment="Center"/>
+    </DockPanel>
+    <DockPanel Margin="0,21,0,0">
+     <Button DockPanel.Dock="Right" Name="Run" Background="{StaticResource Blue}" Foreground="White" FontWeight="Bold" BorderBrush="Transparent" Width="176" Height="44" FontSize="16">
+      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Name="RunIcon" Text="&#xE896;" FontWeight="Normal"/><TextBlock Name="RunText" Text="开始下载"/></StackPanel>
+     </Button>
+     <CheckBox Name="AsGif" VerticalAlignment="Center" IsChecked="True" Cursor="Hand" Foreground="#374864" Padding="5,0" VerticalContentAlignment="Center" ToolTip="取消勾选后，动图将保留为 X 提供的 MP4 文件。">
+      <CheckBox.Template>
+       <ControlTemplate TargetType="CheckBox">
+        <StackPanel Orientation="Horizontal">
+         <Border Name="TickBox" Width="17" Height="17" CornerRadius="4" BorderThickness="1" BorderBrush="#AAB9D2" Background="White">
+          <Path Name="Tick" Visibility="Hidden" Data="M 0,4 L 3,7 L 9,0" Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         </Border>
+         <ContentPresenter Margin="9,0,0,0"/>
+        </StackPanel>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsChecked" Value="True"><Setter TargetName="TickBox" Property="Background" Value="{StaticResource Blue}"/><Setter TargetName="TickBox" Property="BorderBrush" Value="{StaticResource Blue}"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger>
+         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate>
+      </CheckBox.Template>
+      <TextBlock Text="将动图保存为 GIF"/>
+     </CheckBox>
+    </DockPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" Style="{StaticResource Card}" Padding="22,16,22,12" Margin="0,15,0,0">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Left" Style="{StaticResource Label}" Text="下载记录" Margin="0,0,12,0"/>
+     <TextBlock Name="Status" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Gray}" FontSize="13" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+    <ProgressBar Grid.Row="1" Name="Progress" Height="4" Margin="0,11,0,6" Maximum="1" Background="#E6EDFA" Foreground="{StaticResource Blue}" BorderThickness="0" Visibility="Collapsed"/>
+    <Viewbox Grid.Row="2" Name="Empty" StretchDirection="DownOnly" Margin="0,4">
+     <StackPanel>
+      <Canvas Width="128" Height="68" HorizontalAlignment="Center">
+       <Ellipse Width="105" Height="9" Fill="#EFF3FA" Canvas.Top="55" Canvas.Left="12"/>
+       <Border Canvas.Left="17" Canvas.Top="14" Width="50" Height="38" CornerRadius="6" Background="#E6EEFF" BorderBrush="#96B5F3" BorderThickness="1.4" RenderTransformOrigin=".5,.5">
+        <Border.RenderTransform><RotateTransform Angle="-13"/></Border.RenderTransform>
+        <Canvas ClipToBounds="True" Margin="4">
+         <Ellipse Canvas.Top="3" Canvas.Left="5" Width="7" Height="7" Fill="#80A5F2"/>
+         <Path Fill="#A2BFF9" Data="M0,26 L12,13 18,19 28,8 40,22 40,29 0,29 Z"/>
+        </Canvas>
+       </Border>
+       <Border Canvas.Left="86" Canvas.Top="10" Width="40" Height="32" CornerRadius="6" Background="#E8E5FF" BorderBrush="#AA9EF0" BorderThickness="1.4" RenderTransformOrigin=".5,.5">
+        <Border.RenderTransform><RotateTransform Angle="12"/></Border.RenderTransform>
+        <TextBlock Text="GIF" Foreground="#775DCF" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+       </Border>
+       <Border Canvas.Left="39" Canvas.Top="22" Width="53" Height="39" CornerRadius="8" BorderThickness="2" BorderBrush="White" Background="#608EF5">
+        <Path Fill="White" Data="M 0,0 L 0,15 L 13,7.5 Z" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,0,0"/>
+       </Border>
+       <Path Data="M 63,1 L63,11 M58,6 L68,6 M 4,23 L10,23 M7,20 L7,26" Stroke="#80AEFF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+       <Ellipse Canvas.Top="50" Canvas.Left="118" Width="5" Height="5" Fill="#A995F3"/>
+      </Canvas>
+      <TextBlock Text="下载进度和保存结果会显示在这里" Foreground="{StaticResource Gray}" FontSize="13" Margin="0,9,0,0"/>
+     </StackPanel>
+    </Viewbox>
+    <ScrollViewer Grid.Row="2" Name="Scroll" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+     <StackPanel Name="Rows"/>
+    </ScrollViewer>
+   </Grid>
+  </Border>
+  <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="2,11,0,0">
+   <TextBlock Style="{StaticResource Glyph}" Text="&#xE946;" FontSize="13" Foreground="{StaticResource Gray}"/>
+   <TextBlock FontSize="12" Foreground="{StaticResource Gray}" Text="通过 FxTwitter 查询公开帖子编号，文件从 X 下载。请仅保存有权使用的内容。"/>
+  </StackPanel>
+ </Grid>
+</Window>
